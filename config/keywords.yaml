@@ -1,0 +1,224 @@
+# AI Daily Brief — Keywords Configuration
+# Keywords used for filtering papers, GitHub repos, community content
+
+core_ai:
+  - LLM
+  - large language model
+  - multimodal
+  - MLLM
+  - vision language model
+  - reasoning
+  - reasoning model
+  - agent
+  - AI agent
+  - coding agent
+  - post-training
+  - RLHF
+  - RLAIF
+  - inference scaling
+  - test-time compute
+  - long context
+  - context window
+  - foundation model
+  - world model
+
+products:
+  - ChatGPT
+  - Claude
+  - Claude Code
+  - Gemini
+  - Grok
+  - Perplexity
+  - Cursor
+  - Codex
+  - Devin
+  - OpenClaw
+  - Midjourney
+  - Stable Diffusion
+  - Runway
+  - Pika
+  - Sora
+  - Kling
+  - ComfyUI
+  - ElevenLabs
+  - Suno
+  - Udio
+  - Manus
+  - Lovable
+  - v0
+  - Replit Agent
+  - Poe
+  - OpenRouter
+
+open_source:
+  - HuggingFace
+  - vLLM
+  - SGLang
+  - llama.cpp
+  - Ollama
+  - LM Studio
+  - Open WebUI
+  - ComfyUI
+  - MCP
+  - Model Context Protocol
+  - LangChain
+  - LlamaIndex
+  - AutoGen
+  - CrewAI
+  - LiteLLM
+  - Transformers
+  - Diffusers
+  - OpenClaw
+  - whisper
+
+embodied_ai:
+  - embodied AI
+  - VLA
+  - vision-language-action
+  - robot foundation model
+  - humanoid robot
+  - mobile manipulation
+  - sim-to-real
+  - robot learning
+  - imitation learning
+  - diffusion policy
+  - teleoperation
+  - robot dataset
+  - dexterous manipulation
+  - policy learning
+  - real-world robot learning
+  - LeRobot
+  - OpenVLA
+  - OpenPI
+  - pi0
+  - pi0.5
+  - pi0-FAST
+  - GR00T
+  - Octo
+  - RT-1
+  - RT-2
+  - DROID
+  - ALOHA
+  - Mobile ALOHA
+  - LIBERO
+  - Isaac Lab
+  - MuJoCo
+  - Open X-Embodiment
+  - RoboMimic
+  - RoboCasa
+  - ManiSkill
+  - RoboSuite
+  - Tesla Optimus
+  - Figure AI
+  - Boston Dynamics
+  - Unitree
+
+ai_infra:
+  - GPU
+  - NVIDIA
+  - AMD
+  - TPU
+  - AI accelerator
+  - inference optimization
+  - quantization
+  - KV cache
+  - distributed inference
+  - serving
+  - training cost
+  - inference cost
+
+research_areas:
+  - reinforcement learning
+  - data scaling
+  - synthetic data
+  - alignment
+  - interpretability
+  - evaluation
+  - benchmark
+  - code generation
+  - tool use
+  - memory
+  - planning
+  - search
+  - chain of thought
+  - retrieval augmented generation
+  - RAG
+
+conferences:
+  - ICLR
+  - ICML
+  - NeurIPS
+  - CVPR
+  - ICCV
+  - ECCV
+  - CoRL
+  - RSS
+  - ICRA
+  - IROS
+  - ACL
+  - EMNLP
+  - NAACL
+
+# ============================================================
+# Tracked companies for SearXNG search fallback
+# ============================================================
+tracked_companies:
+  - OpenAI
+  - Anthropic
+  - Google DeepMind
+  - Meta AI
+  - xAI
+  - DeepSeek
+  - Qwen
+  - Moonshot
+  - MiniMax
+  - Zhipu
+  - ByteDance Doubao
+  - Tencent Hunyuan
+  - Baidu Wenxin
+  - NVIDIA
+  - HuggingFace
+  - Physical Intelligence
+  - Figure AI
+  - Mistral AI
+  - Cohere
+  - Stability AI
+  - Microsoft
+
+# ============================================================
+# Trusted domains for search result filtering
+# ============================================================
+trusted_domains:
+  - arstechnica.com
+  - techcrunch.com
+  - theverge.com
+  - the-decoder.com
+  - venturebeat.com
+  - technologyreview.com
+  - wired.com
+  - theinformation.com
+  - semafor.com
+  - reuters.com
+  - bloomberg.com
+  - nytimes.com
+  - nature.com
+  - science.org
+  - ieee.org
+  - github.com
+  - huggingface.co
+  - arxiv.org
+  - deepmind.google
+  - openai.com
+  - anthropic.com
+  - ai.meta.com
+  - blogs.nvidia.com
+  - x.ai
+  - physicalintelligence.company
+  - bostondynamics.com
+  - blogs.microsoft.com
+  - 36kr.com
+  - geekpark.net
+  - jiqizhixin.com
+  - qbitai.com
+  - infoq.cn
+  - aixinzhuyuan.com

@@ -1,0 +1,257 @@
+# Major event tracking configuration for AI Daily Brief
+# Defines companies to actively monitor and event types to detect
+
+must_check_companies:
+  - name: OpenAI
+    official_url: https://openai.com
+    official_blog: https://openai.com/blog
+    rss_feeds: []
+    hf_org: null
+    github_orgs: ["openai"]
+    priority: critical
+
+  - name: Anthropic
+    official_url: https://anthropic.com
+    official_blog: https://anthropic.com/news
+    rss_feeds: []
+    hf_org: null
+    github_orgs: ["anthropics"]
+    priority: critical
+
+  - name: Google DeepMind
+    official_url: https://deepmind.google
+    official_blog: https://deepmind.google/discover/blog
+    rss_feeds: ["https://deepmind.google/blog/rss.xml"]
+    hf_org: "google"
+    github_orgs: ["google-deepmind"]
+    priority: critical
+
+  - name: Google AI
+    official_url: https://ai.google
+    official_blog: https://blog.google/technology/ai
+    rss_feeds: ["https://blog.google/technology/ai/rss"]
+    hf_org: "google"
+    github_orgs: ["google-research"]
+    priority: high
+
+  - name: Meta AI
+    official_url: https://ai.meta.com
+    official_blog: https://ai.meta.com/blog
+    rss_feeds: ["https://ai.meta.com/blog/feed/"]
+    hf_org: "meta-llama"
+    github_orgs: ["facebookresearch", "meta-llama"]
+    priority: critical
+
+  - name: xAI
+    official_url: https://x.ai
+    official_blog: https://x.ai/blog
+    rss_feeds: []
+    hf_org: null
+    github_orgs: []
+    priority: high
+
+  - name: DeepSeek
+    official_url: https://deepseek.com
+    official_blog: null
+    rss_feeds: []
+    hf_org: "deepseek-ai"
+    github_orgs: ["deepseek-ai"]
+    priority: critical
+
+  - name: Qwen (Alibaba)
+    official_url: https://tongyi.aliyun.com
+    official_blog: null
+    rss_feeds: []
+    hf_org: "Qwen"
+    github_orgs: ["QwenLM"]
+    priority: high
+
+  - name: NVIDIA
+    official_url: https://nvidia.com
+    official_blog: https://blogs.nvidia.com
+    rss_feeds: ["https://blogs.nvidia.com/feed/"]
+    hf_org: "nvidia"
+    github_orgs: ["NVIDIA"]
+    priority: high
+
+  - name: HuggingFace
+    official_url: https://huggingface.co
+    official_blog: https://huggingface.co/blog
+    rss_feeds: ["https://huggingface.co/blog/feed.xml"]
+    hf_org: "huggingface"
+    github_orgs: ["huggingface"]
+    priority: high
+
+  - name: Physical Intelligence
+    official_url: https://physicalintelligence.company
+    official_blog: https://physicalintelligence.company/blog
+    rss_feeds: []
+    hf_org: null
+    github_orgs: ["openpi-models"]
+    priority: high
+
+  - name: Figure AI
+    official_url: https://figure.ai
+    official_blog: null
+    rss_feeds: []
+    hf_org: null
+    github_orgs: []
+    priority: medium
+
+  - name: Moonshot
+    official_url: https://moonshot.cn
+    official_blog: null
+    rss_feeds: []
+    hf_org: null
+    github_orgs: []
+    priority: medium
+
+  - name: Zhipu (智谱)
+    official_url: https://zhipuai.cn
+    official_blog: null
+    rss_feeds: []
+    hf_org: "THUDM"
+    github_orgs: ["THUDM"]
+    priority: medium
+
+  - name: ByteDance (Doubao)
+    official_url: https://team.doubao.com
+    official_blog: null
+    rss_feeds: []
+    hf_org: null
+    github_orgs: []
+    priority: medium
+
+  - name: Baidu (Wenxin)
+    official_url: https://yiyan.baidu.com
+    official_blog: null
+    rss_feeds: []
+    hf_org: null
+    github_orgs: []
+    priority: low
+
+major_event_types:
+  - frontier_model_release
+  - open_weight_model_release
+  - api_model_update
+  - pricing_change
+  - benchmark_breakthrough
+  - major_product_launch
+  - major_ai_coding_update
+  - major_infra_chip_update
+  - major_funding_or_acquisition
+  - major_policy_regulation
+  - major_safety_incident
+  - major_robotics_release
+  - major_dataset_benchmark
+
+# Trigger keywords per event type
+event_type_keywords:
+  frontier_model_release:
+    - "new model"
+    - "model release"
+    - "launch.*model"
+    - "introducing.*model"
+    - "announcing.*model"
+    - "preview.*model"
+  open_weight_model_release:
+    - "open source.*model"
+    - "open weight"
+    - "open model"
+    - "releasing.*weights"
+    - "open-source"
+  api_model_update:
+    - "api.*update"
+    - "api.*new"
+    - "api.*available"
+    - "now available.*api"
+  pricing_change:
+    - "price.*change"
+    - "price.*cut"
+    - "price.*reduce"
+    - "cheaper"
+    - "free tier"
+    - "pricing.*update"
+  benchmark_breakthrough:
+    - "state-of-the-art"
+    - "new state.*art"
+    - "benchmark.*lead"
+    - "outperform"
+    - "new.*record"
+  major_product_launch:
+    - "launch.*product"
+    - "announce.*product"
+    - "new feature"
+    - "now available"
+  major_ai_coding_update:
+    - "coding.*update"
+    - "code.*generation"
+    - "copilot"
+    - "cursor.*update"
+    - "swe-bench"
+    - "coding benchmark"
+    - "AI coding"
+  major_infra_chip_update:
+    - "chip.*announce"
+    - "GPU.*new"
+    - "TPU.*new"
+    - "infrastructure.*update"
+    - "datacenter"
+    - "AI factory"
+  major_funding_or_acquisition:
+    - "funding.*round"
+    - "raise.*million"
+    - "raise.*billion"
+    - "acquisition"
+    - "merge"
+    - "valuation"
+    - "invest.*in"
+  major_policy_regulation:
+    - "regulation"
+    - "ban.*AI"
+    - "executive order"
+    - "EU AI Act"
+    - "policy.*change"
+    - "government.*AI"
+  major_safety_incident:
+    - "safety.*incident"
+    - "jailbreak"
+    - "misuse"
+    - "recall"
+    - "security.*breach"
+    - "data leak"
+  major_robotics_release:
+    - "robot.*release"
+    - "humanoid.*announce"
+    - "robot.*demo"
+    - "embodied.*launch"
+    - "VLA model"
+  major_dataset_benchmark:
+    - "dataset.*release"
+    - "benchmark.*launch"
+    - "new.*benchmark"
+    - "evaluation.*dataset"
+    - "leaderboard.*update"
+
+trusted_media_sources:
+  - Reuters
+  - AP
+  - Associated Press
+  - Bloomberg
+  - Financial Times
+  - TechCrunch
+  - TechCrunch AI
+  - The Verge
+  - The Verge AI
+  - Ars Technica
+  - Ars Technica AI
+  - The Decoder
+  - MIT Technology Review
+  - 机器之心
+  - 量子位
+  - 新智元
+  - InfoQ
+
+# Coverage gap thresholds (for auto_push decision)
+coverage_gap_warning_threshold: 3  # warn if >= this many critical/high companies have poor coverage
+coverage_gap_block_threshold: 5    # block auto_push if >= this many critical/high companies have poor coverage

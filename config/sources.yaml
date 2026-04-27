@@ -1,0 +1,606 @@
+# AI Daily Brief — Information Sources Configuration
+#
+# fetch_mode values:
+#   rss      - Direct RSS/Atom feed (preferred)
+#   api      - JSON API (arXiv, GitHub, HuggingFace, HN)
+#   html     - HTML scraping (last resort, used only when RSS/API unavailable)
+#   search   - SearXNG search fallback (for 403/blocked sources)
+#   manual   - Manual reference only, not auto-fetched
+#   disabled - Source is completely disabled
+#
+# Fields:
+#   name           - Display name
+#   url            - Homepage or primary URL
+#   enabled        - true | false
+#   category       - llm | news | paper | community | open-source | robotics | infra
+#   source_level   - S | A | B | C
+#   fetch_mode     - rss | api | html | search | manual | disabled
+#   rss_url        - Direct RSS/Atom feed URL (required if fetch_mode=rss)
+#   requires_proxy - true if the source blocks datacenter IPs (403)
+#   fallback       - search | disabled | html  (what to do if primary fetch_mode fails)
+#   tags           - [] list of category tags
+#   notes          - Free text explanation
+#
+# ============================================================
+# S 级：官方与一手来源 (Level S — Official/Primary)
+# ============================================================
+official:
+  - name: OpenAI Blog
+    url: https://openai.com/news/
+    enabled: true
+    category: llm
+    source_level: S
+    fetch_mode: search
+    rss_url: ""
+    requires_proxy: true
+    fallback: search
+    tags: [llm, product, api, openai]
+    notes: "403 from datacenter IPs — SearXNG search primary; no RSS available despite multiple attempts"
+
+  - name: Anthropic News
+    url: https://www.anthropic.com/news
+    enabled: true
+    category: llm
+    source_level: S
+    fetch_mode: html
+    rss_url: ""
+    requires_proxy: false
+    fallback: search
+    tags: [llm, claude, agent, anthropic]
+    notes: "HTML scrape as primary; no known public RSS"
+
+  - name: Google DeepMind Blog
+    url: https://deepmind.google/discover/blog/
+    enabled: true
+    category: llm
+    source_level: S
+    fetch_mode: rss
+    rss_url: https://blog.google/technology/ai/rss/
+    requires_proxy: false
+    fallback: html
+    tags: [llm, multimodal, robotics, research, deepmind]
+    notes: "RSS via Google Blog AI/technology feed; fallback to HTML if needed"
+
+  - name: Google AI Blog
+    url: https://research.google/blog/
+    enabled: true
+    category: research
+    source_level: S
+    fetch_mode: rss
+    rss_url: https://research.google/blog/rss/
+    requires_proxy: false
+    fallback: search
+    tags: [llm, research, google]
+    notes: "RSS feed confirmed working; broad AI/ML research coverage"
+
+  - name: Meta AI Blog
+    url: https://ai.meta.com/blog/
+    enabled: true
+    category: llm
+    source_level: S
+    fetch_mode: html
+    rss_url: ""
+    requires_proxy: false
+    fallback: search
+    tags: [llm, llama, open-source, meta]
+    notes: "No public RSS feed found; HTML scrape primary, search fallback"
+
+  - name: xAI Blog
+    url: https://x.ai/blog
+    enabled: true
+    category: llm
+    source_level: S
+    fetch_mode: search
+    rss_url: ""
+    requires_proxy: true
+    fallback: search
+    tags: [llm, grok, xai]
+    notes: "403 from datacenter IP; no RSS feed found — SearXNG search only"
+
+  - name: NVIDIA Blog
+    url: https://blogs.nvidia.com/
+    enabled: true
+    category: infra
+    source_level: S
+    fetch_mode: rss
+    rss_url: https://blogs.nvidia.com/feed/
+    requires_proxy: false
+    fallback: html
+    tags: [gpu, ai-infra, robotics, nvidia]
+    notes: "RSS feed available and reliable"
+
+  - name: HuggingFace Blog
+    url: https://huggingface.co/blog
+    enabled: true
+    category: open-source
+    source_level: S
+    fetch_mode: rss
+    rss_url: https://huggingface.co/blog/feed.xml
+    requires_proxy: false
+    fallback: html
+    tags: [open-source, models, datasets, huggingface]
+    notes: "RSS feed available; HTML fallback for missing items"
+
+  # ---- China LLM Companies ----
+  - name: DeepSeek Official
+    url: https://api-docs.deepseek.com/
+    enabled: false
+    category: llm
+    source_level: S
+    fetch_mode: manual
+    rss_url: ""
+    requires_proxy: false
+    fallback: disabled
+    tags: [llm, deepseek, open-source]
+    notes: "No proper news page; watch via community + search"
+
+  - name: Qwen Blog
+    url: https://qwenlm.github.io/blog/
+    enabled: true
+    category: llm
+    source_level: S
+    fetch_mode: html
+    rss_url: ""
+    requires_proxy: false
+    fallback: search
+    tags: [llm, multimodal, qwen, alibaba]
+    notes: "HTML scrape; static GitHub Pages blog, low risk of blocking"
+
+  - name: Zhipu AI / GLM
+    url: https://www.zhipuai.cn/news
+    enabled: false
+    category: llm
+    source_level: S
+    fetch_mode: disabled
+    rss_url: ""
+    requires_proxy: false
+    fallback: disabled
+    tags: [llm, glm, zhipu]
+    notes: "Chinese page, scraping unreliable; use search fallback or watch via community"
+
+# ============================================================
+# A 级：可信技术媒体 (Level A — Trusted Media)
+# ============================================================
+media_en:
+  - name: The Decoder
+    url: https://the-decoder.com/
+    enabled: true
+    category: news
+    source_level: A
+    fetch_mode: rss
+    rss_url: https://the-decoder.com/feed/
+    requires_proxy: false
+    fallback: html
+    tags: [ai-news, llm, open-source]
+    notes: "RSS feed available; reliable German AI news in English"
+
+  - name: VentureBeat AI
+    url: https://venturebeat.com/category/ai/
+    enabled: true
+    category: news
+    source_level: A
+    fetch_mode: rss
+    rss_url: https://venturebeat.com/category/ai/feed/
+    requires_proxy: false
+    fallback: search
+    tags: [ai-news, product, industry]
+    notes: "RSS feed working; previously 429 but now stable"
+
+  - name: TechCrunch AI
+    url: https://techcrunch.com/category/artificial-intelligence/
+    enabled: true
+    category: news
+    source_level: A
+    fetch_mode: rss
+    rss_url: https://techcrunch.com/category/artificial-intelligence/feed/
+    requires_proxy: false
+    fallback: html
+    tags: [ai-news, startup, product]
+    notes: "RSS feed from category page; HTML as fallback"
+
+  - name: The Verge AI
+    url: https://www.theverge.com/ai-artificial-intelligence
+    enabled: true
+    category: news
+    source_level: A
+    fetch_mode: rss
+    rss_url: https://www.theverge.com/rss/ai-artificial-intelligence/index.xml
+    requires_proxy: false
+    fallback: html
+    tags: [ai-news, product, policy]
+    notes: "RSS feed available; mixed tech/AI content"
+
+  - name: MIT Technology Review AI
+    url: https://www.technologyreview.com/topic/artificial-intelligence/
+    enabled: true
+    category: news
+    source_level: A
+    fetch_mode: rss
+    rss_url: https://www.technologyreview.com/feed/
+    requires_proxy: false
+    fallback: search
+    tags: [ai-news, research, policy]
+    notes: "RSS feed confirmed working; previously SSL errors but resolved"
+
+  - name: Ars Technica AI
+    url: https://arstechnica.com/ai/
+    enabled: true
+    category: news
+    source_level: A
+    fetch_mode: rss
+    rss_url: https://feeds.arstechnica.com/arstechnica/index
+    requires_proxy: false
+    fallback: html
+    tags: [ai-news, technology]
+    notes: "RSS feed (general feed, filtered by AI relevance); HTML fallback"
+
+  - name: Wired AI
+    url: https://www.wired.com/tag/ai/
+    enabled: true
+    category: news
+    source_level: A
+    fetch_mode: rss
+    rss_url: https://www.wired.com/feed/tag/ai/latest/rss
+    requires_proxy: false
+    fallback: search
+    tags: [ai-news, technology, policy]
+    notes: "Wired AI tag RSS feed; broad tech+AI content"
+
+  - name: Microsoft AI Blog
+    url: https://blogs.microsoft.com/blog/tag/ai/
+    enabled: true
+    category: news
+    source_level: S
+    fetch_mode: rss
+    rss_url: https://blogs.microsoft.com/blog/tag/ai/feed/
+    requires_proxy: false
+    fallback: search
+    tags: [llm, product, copilot, microsoft]
+    notes: "Microsoft official AI blog RSS; covers Copilot, Azure AI, Research"
+
+media_cn:
+  - name: 机器之心
+    url: https://www.jiqizhixin.com/
+    enabled: true
+    category: news
+    source_level: A
+    fetch_mode: html
+    rss_url: ""
+    requires_proxy: false
+    fallback: search
+    tags: [ai-news, research, cn]
+    notes: "RSS URL returns HTML not XML; using HTML scrape with search fallback"
+
+  - name: 量子位
+    url: https://www.qbitai.com/
+    enabled: true
+    category: news
+    source_level: A
+    fetch_mode: rss
+    rss_url: https://www.qbitai.com/feed
+    requires_proxy: false
+    fallback: html
+    tags: [ai-news, cn]
+    notes: "RSS available; fallback to HTML if needed"
+
+  - name: InfoQ AI
+    url: https://www.infoq.cn/ai
+    enabled: true
+    category: news
+    source_level: A
+    fetch_mode: html
+    rss_url: ""
+    requires_proxy: false
+    fallback: search
+    tags: [ai-news, engineering, cn]
+    notes: "No known public RSS; HTML scrape with search fallback"
+
+  - name: 36kr AI
+    url: https://36kr.com/information/AI/
+    enabled: true
+    category: news
+    source_level: A
+    fetch_mode: rss
+    rss_url: https://36kr.com/feed
+    requires_proxy: false
+    fallback: html
+    tags: [ai-news, cn, startup]
+    notes: "36kr RSS confirmed working; general tech/AI news in Chinese"
+
+  - name: 新智元
+    url: https://www.aixinzhuyuan.com/
+    enabled: true
+    category: news
+    source_level: A
+    fetch_mode: html
+    rss_url: ""
+    requires_proxy: false
+    fallback: search
+    tags: [ai-news, research, cn]
+    notes: "Major Chinese AI media; RSS unreliable, HTML scrape primary"
+
+# ============================================================
+# 论文 (Papers — arXiv + HF)
+# ============================================================
+papers:
+  - name: arXiv cs.AI
+    url: https://arxiv.org/list/cs.AI/recent
+    enabled: true
+    category: paper
+    source_level: S
+    fetch_mode: api
+    rss_url: https://rss.arxiv.org/rss/cs.AI
+    requires_proxy: false
+    fallback: rss
+    tags: [paper, ai]
+    notes: "arXiv API primary; RSS fallback available"
+
+  - name: arXiv cs.CL
+    url: https://arxiv.org/list/cs.CL/recent
+    enabled: true
+    category: paper
+    source_level: S
+    fetch_mode: api
+    rss_url: https://rss.arxiv.org/rss/cs.CL
+    requires_proxy: false
+    fallback: rss
+    tags: [paper, nlp, llm]
+    notes: "arXiv API primary; RSS fallback available"
+
+  - name: arXiv cs.CV
+    url: https://arxiv.org/list/cs.CV/recent
+    enabled: true
+    category: paper
+    source_level: S
+    fetch_mode: api
+    rss_url: https://rss.arxiv.org/rss/cs.CV
+    requires_proxy: false
+    fallback: rss
+    tags: [paper, vision, multimodal]
+    notes: "arXiv API primary; RSS fallback available"
+
+  - name: arXiv cs.LG
+    url: https://arxiv.org/list/cs.LG/recent
+    enabled: true
+    category: paper
+    source_level: S
+    fetch_mode: api
+    rss_url: https://rss.arxiv.org/rss/cs.LG
+    requires_proxy: false
+    fallback: rss
+    tags: [paper, ml, deep-learning]
+    notes: "arXiv API primary; RSS fallback available"
+
+  - name: arXiv cs.RO
+    url: https://arxiv.org/list/cs.RO/recent
+    enabled: true
+    category: paper
+    source_level: S
+    fetch_mode: api
+    rss_url: https://rss.arxiv.org/rss/cs.RO
+    requires_proxy: false
+    fallback: rss
+    tags: [paper, robotics, embodied-ai]
+    notes: "arXiv API primary; RSS fallback available"
+
+  - name: arXiv stat.ML
+    url: https://arxiv.org/list/stat.ML/recent
+    enabled: true
+    category: paper
+    source_level: S
+    fetch_mode: api
+    rss_url: https://rss.arxiv.org/rss/stat.ML
+    requires_proxy: false
+    fallback: rss
+    tags: [paper, ml, statistics]
+    notes: "arXiv API primary; RSS fallback available"
+
+  - name: HuggingFace Daily Papers
+    url: https://huggingface.co/papers
+    enabled: true
+    category: paper
+    source_level: A
+    fetch_mode: api
+    rss_url: ""
+    requires_proxy: false
+    fallback: html
+    tags: [paper, community, trending]
+    notes: "HF API primary; HTML fallback"
+
+# ============================================================
+# 聚合源 (Aggregators)
+# ============================================================
+aggregators:
+  - name: smol.ai
+    url: https://news.smol.ai
+    enabled: true
+    category: news
+    source_level: A
+    fetch_mode: rss
+    rss_url: https://news.smol.ai/rss.xml
+    requires_proxy: false
+    fallback: search
+    tags: [ai-news, aggregator, community-curated]
+    notes: "Community-curated AI news aggregator; RSS primary. Source level A (aggregator, not official)"
+
+  - name: Hacker News
+    url: https://news.ycombinator.com/
+    enabled: true
+    category: community
+    source_level: B
+    fetch_mode: api
+    rss_url: https://hnrss.org/frontpage?points=20
+    requires_proxy: false
+    fallback: rss
+    tags: [developer, discussion, startup]
+    notes: "HN Firebase API primary; hnrss.org RSS fallback for AI-filtered top stories"
+
+  - name: GitHub Trending
+    url: https://github.com/trending
+    enabled: true
+    category: open-source
+    source_level: B
+    fetch_mode: api
+    rss_url: ""
+    requires_proxy: false
+    fallback: search
+    tags: [open-source, developer]
+    notes: "GitHub Search API primary; no official RSS for trending"
+
+# ============================================================
+# 具身智能与机器人专项 (Embodied AI & Robotics)
+# ============================================================
+embodied_ai:
+  - name: Physical Intelligence
+    url: https://www.physicalintelligence.company/blog
+    enabled: true
+    category: robotics
+    source_level: S
+    fetch_mode: html
+    rss_url: ""
+    requires_proxy: false
+    fallback: search
+    tags: [vla, robot-foundation-model, pi0]
+    notes: "Static blog site; HTML scrape, no known RSS"
+
+  - name: NVIDIA Robotics
+    url: https://developer.nvidia.com/robotics
+    enabled: false
+    category: robotics
+    source_level: S
+    fetch_mode: disabled
+    rss_url: ""
+    requires_proxy: false
+    fallback: disabled
+    tags: [robotics, simulation, gr00t, isaac]
+    notes: "Developer portal, not a blog; use NVIDIA Blog + search instead"
+
+  - name: Boston Dynamics
+    url: https://bostondynamics.com/blog/
+    enabled: true
+    category: robotics
+    source_level: A
+    fetch_mode: rss
+    rss_url: https://bostondynamics.com/feed/
+    requires_proxy: false
+    fallback: html
+    tags: [robotics, humanoid, mobile]
+    notes: "RSS feed (WordPress); fallback to HTML if needed"
+
+  - name: Agility Robotics
+    url: https://agilityrobotics.com/blog
+    enabled: false
+    category: robotics
+    source_level: A
+    fetch_mode: disabled
+    rss_url: ""
+    requires_proxy: false
+    fallback: disabled
+    tags: [humanoid, logistics]
+    notes: "Blog page returns 404 — disabled until fixed URL found"
+
+  - name: Unitree
+    url: https://www.unitree.com/
+    enabled: false
+    category: robotics
+    source_level: A
+    fetch_mode: disabled
+    rss_url: ""
+    requires_proxy: false
+    fallback: disabled
+    tags: [humanoid, quadruped, cn]
+    notes: "Chinese site, hard to scrape reliably; disabled"
+
+  - name: 1X Technologies
+    url: https://www.1x.tech/
+    enabled: true
+    category: robotics
+    source_level: A
+    fetch_mode: html
+    rss_url: ""
+    requires_proxy: false
+    fallback: search
+    tags: [humanoid, android]
+    notes: "Company site; HTML scrape with search fallback"
+
+# ============================================================
+# Community (Reddit — requires proxy)
+# ============================================================
+# NOTE: Reddit blocks datacenter IPs (403). To enable Reddit collection,
+# set one of these environment variables:
+#   REDDIT_PROXY_BASE_URL — Redlib/libreddit instance URL (e.g. http://localhost:8080)
+#   RSSBRIDGE_URL — RSS-Bridge instance URL (e.g. http://localhost:3000)
+# If neither is set, community source will be marked as degraded and only
+# Hacker News will provide community signals.
+community:
+  - name: Reddit r/MachineLearning
+    url: https://www.reddit.com/r/MachineLearning/
+    enabled: true
+    category: community
+    source_level: B
+    fetch_mode: api
+    rss_url: ""
+    requires_proxy: true
+    fallback: disabled
+    tags: [community, reddit, ml]
+    notes: "Reddit JSON API via community_collect; fallback to public RSS (.rss) which works without proxy; JSON API/proxy still preferred when available for score data"
+
+  - name: Reddit r/LocalLLaMA
+    url: https://www.reddit.com/r/LocalLLaMA/
+    enabled: true
+    category: community
+    source_level: B
+    fetch_mode: api
+    rss_url: ""
+    requires_proxy: true
+    fallback: disabled
+    tags: [community, reddit, local-llm]
+    notes: "Requires proxy; see notes above"
+
+  - name: Reddit r/OpenAI
+    url: https://www.reddit.com/r/OpenAI/
+    enabled: true
+    category: community
+    source_level: B
+    fetch_mode: api
+    rss_url: ""
+    requires_proxy: true
+    fallback: disabled
+    tags: [community, reddit, openai]
+    notes: "Requires proxy; see notes above"
+
+  - name: Reddit r/ClaudeAI
+    url: https://www.reddit.com/r/ClaudeAI/
+    enabled: true
+    category: community
+    source_level: B
+    fetch_mode: api
+    rss_url: ""
+    requires_proxy: true
+    fallback: disabled
+    tags: [community, reddit, claude]
+    notes: "Requires proxy; see notes above"
+
+  - name: Reddit r/singularity
+    url: https://www.reddit.com/r/singularity/
+    enabled: true
+    category: community
+    source_level: B
+    fetch_mode: api
+    rss_url: ""
+    requires_proxy: true
+    fallback: disabled
+    tags: [community, reddit, singularity]
+    notes: "Requires proxy; see notes above"
+
+  - name: Reddit r/robotics
+    url: https://www.reddit.com/r/robotics/
+    enabled: true
+    category: community
+    source_level: B
+    fetch_mode: api
+    rss_url: ""
+    requires_proxy: true
+    fallback: disabled
+    tags: [community, reddit, robotics]
+    notes: "Requires proxy; see notes above"

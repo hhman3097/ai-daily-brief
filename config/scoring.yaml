@@ -1,0 +1,406 @@
+# AI Daily Brief — Scoring Configuration
+#
+# Two scoring paths:
+#   top5_weights — strict, for "今日最重要消息"
+#   category_weights — normal, for other sections
+
+# ============================================================
+# Weights
+# ============================================================
+top5_weights:
+  impact: 0.35
+  source: 0.25
+  freshness: 0.20
+  novelty: 0.10
+  community_signal: 0.10
+
+category_weights:
+  freshness: 0.25
+  source: 0.25
+  impact: 0.25
+  novelty: 0.15
+  community_signal: 0.10
+
+# ============================================================
+# Top 5 hard gates — must ALL pass
+# ============================================================
+top5_gates:
+  min_relevance: 0.65
+  min_impact: 0.65
+  min_source: 0.60
+  arxiv_only_penalty: -0.20
+  max_arxiv_in_top5: 1
+  # Source diversity: max items from same source_name in Top 5
+  max_same_source_in_top5: 2
+  # Max items from same company/org in Top 5
+  max_same_org_in_top5: 2
+  # Body quality: title_only items need >= 2 supporting sources to enter Top 5
+  min_supporting_for_title_only: 2
+  # smol.ai aggregator items bypass title_only gate
+  aggregator_bypass: true
+  # smol.ai curation boost (added to impact for curated items from aggregators)
+  smol_curation_boost: 0.05
+  # smol.ai max items in Top 5 (aggregator, not primary source)
+  max_smol_in_top5: 2
+
+# ============================================================
+# Freshness rubric
+# ============================================================
+freshness_rubric:
+  within_24h: 1.0
+  within_48h: 0.85
+  within_72h: 0.70
+  within_7d: 0.40
+  older: 0.10
+  major_event_7d_bonus: 0.20
+
+# ============================================================
+# Source rubric
+# ============================================================
+source_rubric:
+  S_official: 1.0
+  A_media_research: 0.80
+  B_community: 0.50
+  C_rumor_leak: 0.25
+  thin_content_penalty: -0.15
+
+# ============================================================
+# Impact rubric
+# ============================================================
+impact_rubric:
+  industry_changing: 1.0
+  top_model_release: 0.95
+  major_funding_ma: 0.85
+  developer_workflow_change: 0.85
+  open_source_weights_code: 0.80
+  new_technical_direction: 0.80
+  top_lab_or_company: 0.75
+  api_price_change: 0.70
+  embodied_ai_significant: 0.80
+  conference_best_paper: 0.75
+  arxiv_default_impact: 0.45
+  community_discussion: 0.35
+  minor_update: 0.30
+  marketing_fluff: 0.05
+
+# ============================================================
+# Novelty rubric
+# ============================================================
+novelty_rubric:
+  new_model: 1.0
+  new_product_capability: 0.90
+  top_conference_paper: 0.80
+  new_paper_method: 0.65
+  new_dataset_or_benchmark: 0.70
+  community_new_trend: 0.60
+  arxiv_default: 0.40
+  incremental_update: 0.30
+
+# ============================================================
+# Community signal rubric
+# ============================================================
+community_signal_rubric:
+  multi_platform_discussion: 1.0
+  single_platform_large: 0.70
+  single_account_leak: 0.25
+  developer_reproduced: 0.20
+  github_issue_pr_benchmark: 0.15
+
+# ============================================================
+# Thresholds
+# ============================================================
+thresholds:
+  top_news: 0.73
+  normal_include: 0.55
+  community_include: 0.50
+  hf_min_downloads_or_likes: 1
+  min_description_length: 40
+  # Open source quality: minimum stars for GitHub repos
+  github_min_stars: 10
+  # Paper limits per edition
+  paper_max_brief: 5
+  paper_max_full: 10
+
+# ============================================================
+# Hard negative keywords — non-AI content that must NOT enter the brief
+# ============================================================
+hard_negative_keywords:
+  # Consumer tech (non-AI)
+  - "AirPods"
+  - "Touch Bar"
+  - "iPhone rumor"
+  - "plain text"
+  - "Tim Cook"
+  - "Apple Watch"
+  - "iPad Pro"
+  - "MacBook"
+  - "iMac"
+  - "non-AI consumer"
+  - "GeForce NOW"
+  - "PRAGMATA"
+  - "Capcom"
+  - "gaming GPU"
+  - "Earth Day"
+  - "Rainforests to Recycling"
+  - "digital closet"
+  - "fashion app"
+  # Medical / health (non-AI unless explicitly AI+health)
+  - "chickenpox"
+  - "vaccine"
+  - "Moderna"
+  - "COVID"
+  - "flu season"
+  - "viral infection"
+  - "clinical trial"
+  - "FDA approval"
+  - "blood pressure"
+  - "diabetes drug"
+  # Space / aerospace (non-AI)
+  - "private space station"
+  - "Artemis"
+  - "Rocket Report"
+  - "SpaceX launch"
+  - "lunar lander"
+  - "asteroid"
+  - "spacewalk"
+  # Non-AI science
+  - "carbon nanotube"
+  - "copper wiring"
+  - "wolf sighting"
+  - "endangered species"
+  # Porn / NSFW
+  - "porn"
+  - "university websites serving porn"
+  # Gambling / betting
+  - "Polymarket"
+  - "sports betting"
+  - "casino"
+  # Military / defense (non-AI)
+  - "soldier won"
+  - "military exercise"
+  - "naval"
+  # Generic non-tech
+  - "Maduro"
+  - "Venezuela"
+
+# ============================================================
+# Nav exact drop
+# ============================================================
+nav_exact_drop:
+  - "Data Mining & Modeling"
+  - "Research areas"
+  - "Publications"
+  - "Careers"
+  - "Contact"
+  - "About"
+  - "Home"
+  - "Claude Code"
+  - "Claude for Slack"
+  - "Claude for Excel"
+  - "Claude for PowerPoint"
+  - "Claude for Word"
+  - "Claude for Chrome"
+  - "Claude Cowork"
+  - "Claude partner network"
+  - "Log in to Claude"
+  - "Log in"
+  - "Sign up"
+  - "Subscribe"
+  - "Newsletter"
+  - "Fundraising"
+  - "Startups"
+  - "Apps"
+  - "Gadgets"
+  - "Transportation"
+  - "Security"
+  - "Privacy"
+  - "See All"
+  - "View All"
+  - "Search"
+
+# ============================================================
+# URL path segments to reject
+# ============================================================
+reject_url_paths:
+  - /product
+  - /pricing
+  - /contact
+  - /about
+  - /careers
+  - /enterprise
+  - /solutions
+  - /docs
+  - /login
+  - /signup
+  - /terms
+  - /privacy
+  - /partners
+  - /support
+  - /legal
+
+# ============================================================
+# High-priority keywords — if a paper/article hits these, it CAN enter Top 5
+# ============================================================
+high_priority_keywords:
+  - GPT-5
+  - GPT-4
+  - o1
+  - o3
+  - Claude
+  - Anthropic
+  - Gemini
+  - Llama
+  - DeepSeek
+  - Qwen
+  - Grok
+  - Mistral
+  - OpenAI
+  - DeepMind
+  - Meta
+  - NVIDIA
+  - xAI
+  - VLA
+  - vision-language-action
+  - robot foundation model
+  - world model
+  - reasoning model
+  - agentic
+  - inference scaling
+  - post-training
+  - RLHF
+  - test-time compute
+  - chain of thought
+  - humanoid robot
+  - embodied AI
+  - dexterous manipulation
+  - sim-to-real
+  - GR00T
+  - pi0
+  - OpenVLA
+  - benchmark
+  - dataset
+  - state-of-the-art
+  - leaderboard
+
+# ============================================================
+# Paper priority keywords — for ordering papers within section
+# ============================================================
+paper_priority_keywords:
+  - reasoning
+  - agent
+  - post-training
+  - inference scaling
+  - multimodal
+  - VLM
+  - video understanding
+  - world model
+  - embodied AI
+  - robotics
+  - VLA
+  - dataset
+  - benchmark
+  - AI safety
+  - security
+  - alignment
+  - RLHF
+  - test-time compute
+  - chain of thought
+  - MCP
+  - RAG
+  - coding
+  - code generation
+  - tool use
+  - agentic
+
+# ============================================================
+# Embodied AI strict keywords — must match at least one to enter section
+# "physical AI" alone does NOT qualify
+# ============================================================
+embodied_ai_keywords:
+  - robot
+  - robotics
+  - embodied AI
+  - humanoid
+  - manipulation
+  - mobile manipulation
+  - VLA
+  - vision-language-action
+  - physical robot
+  - sim-to-real
+  - robot learning
+  - imitation learning
+  - diffusion policy
+  - teleoperation
+  - Isaac Lab
+  - MuJoCo
+  - LeRobot
+  - OpenVLA
+  - OpenPI
+  - pi0
+  - pi0.5
+  - π0
+  - GR00T
+  - DROID
+  - ALOHA
+  - LIBERO
+  - Open X-Embodiment
+  - dexterous
+
+# ============================================================
+# Source → company/organization mapping (for Top 5 diversity)
+# ============================================================
+source_org_map:
+  "Meta AI Blog": "Meta"
+  "NVIDIA Blog": "NVIDIA"
+  "smol.ai": "smol.ai"
+  "OpenAI Blog": "OpenAI"
+  "Anthropic News": "Anthropic"
+  "Google DeepMind Blog": "Google"
+  "Google AI Blog": "Google"
+  "HuggingFace Blog": "HuggingFace"
+  "Qwen Blog": "Alibaba"
+  "xAI Blog": "xAI"
+  "Boston Dynamics": "Hyundai"
+  "Physical Intelligence": "Physical Intelligence"
+  "The Decoder": "The Decoder"
+  "TechCrunch AI": "TechCrunch"
+  "The Verge AI": "The Verge"
+  "Ars Technica AI": "Ars Technica"
+  "VentureBeat AI": "VentureBeat"
+  "MIT Technology Review AI": "MIT Technology Review"
+  "Wired AI": "Wired"
+  "Microsoft AI Blog": "Microsoft"
+  "机器之心": "机器之心"
+  "量子位": "量子位"
+  "36kr AI": "36kr"
+  "新智元": "新智元"
+
+# ============================================================
+# Non-community sources — these are media, not community signals
+# ============================================================
+non_community_sources:
+  - "TechCrunch AI"
+  - "The Verge AI"
+  - "Ars Technica AI"
+  - "The Decoder"
+  - "VentureBeat AI"
+  - "MIT Technology Review AI"
+  - "Wired AI"
+  - "Microsoft AI Blog"
+  - "机器之心"
+  - "量子位"
+  - "InfoQ AI"
+  - "36kr AI"
+  - "新智元"
+  - "Bloomberg"
+  - "Reuters"
+
+# ============================================================
+# Fallback thresholds — used when LLM is unavailable
+# ============================================================
+fallback_thresholds:
+  top_news: 0.55
+  min_impact: 0.50
+  min_source: 0.45
+  normal_include: 0.40
+  community_include: 0.35
