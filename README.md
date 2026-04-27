@@ -191,6 +191,70 @@ ai-daily-brief/
     └── test_noise_filter.py          # 噪声过滤单元测试
 ```
 
+## 示例输出
+
+以下是 2026-04-27 周报的真实输出：
+
+📄 [完整周报 (full)](./examples/sample-reports/2026-04-27-ai-brief-last-7d-full.md) ｜ 📄 [精简周报 (brief)](./examples/sample-reports/2026-04-27-ai-brief-last-7d-brief.md)
+
+> **AI 圈近 7 天周报｜截至 2026-04-27**
+>
+> ### 今日最重要的AI消息
+>
+> **DeepSeek 发布预览版** — DeepSeek 发布 V4 预览版，提供 Pro（1.6T 总参/49B 活跃）和 Flash（284B/13B 活跃）两种 MoE 架构。开源社区首次获得专为 Agent 长期运行优化的百万 token 模型。
+>
+> **OpenAI GPT-5.5 新动态** — OpenAI 的编码 Agent 应用 Codex 升级至 GPT-5.5 模型，并部署在 NVIDIA GB200 NVL72 系统上。前沿模型与硬件联合优化推动编码 Agent 实际采用。
+>
+> **Google TPU 正式发布** — Google 发布 TPU 8i 和 TPU 8t 芯片，8i 专为 Agent 多步推理和规划设计，8t 面向训练。专用推理芯片直接瞄准 Agent 工作负载。
+>
+> **Qwen 基准测试表现亮眼** — 阿里巴巴发布 Qwen3.6-27B，SWE-bench Verified 77.2，小参数模型在核心编码基准上超越大参数前代。
+>
+> **阿联酋 AI Agent 自治化** — 阿联酋政府发布"Agentic AI"战略，目标两年内让 50% 政府领域由自主 AI Agent 驱动。
+
+<details>
+<summary>📊 查看完整 brief 版</summary>
+
+```markdown
+# AI 圈近 7 天周报｜截至 2026-04-27
+
+## 一、今日最重要的AI消息
+- DeepSeek 发布预览版 (The Verge AI, S级)
+- OpenAI GPT-5.5 新动态 (NVIDIA Blog, S级)
+- Google TPU 正式发布 (Google DeepMind Blog, S级)
+- Qwen 基准测试表现亮眼 (The Decoder, A级)
+- 阿联酋 AI Agent 自治化 (The Decoder, A级)
+
+## 二、大模型与基础模型
+- 兔展智能 UniWorld 硬刚 GPT-Image-2
+
+## 三、智能体与编码助手
+- GPT-5.5 + Codex + NVIDIA（详见 Top 5）
+
+## 四、研究与基准
+- 500 投行人士评估 AI 均不可交付客户
+- AI Agent 扩展而非取代软件工程
+- Shapley 基准审计、Token 消耗预测
+- ICLR 时间检验奖
+
+## 七、开源与社区项目
+- Qwen3.6-27B 开源（详见 Top 5）
+- 全球首个医疗视频理解大模型开源
+- Gemma 4 VLA Demo on Jetson Orin Nano
+
+## 八、机器人与具身智能
+- RedVLA 物理红队测试框架
+- GazeVLA 学习人类意图
+- 破壳机器人：两年内中国将有可用家庭机器人
+- 华为 ADS 5 强化世界模型路线
+- 索尼乒乓球机器人 Ace
+
+## 十、趋势
+- 模型竞争加速：多家头部密集发布新模型
+- 具身路线围绕 VLA、世界模型与真实部署收敛
+```
+
+</details>
+
 ## 许可证
 
 MIT

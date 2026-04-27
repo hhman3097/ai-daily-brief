@@ -272,6 +272,50 @@ ai-daily-brief/
     └── ...
 ```
 
+## Sample Output
+
+Real output from the 2026-04-27 weekly run:
+
+📄 [Full weekly report](./examples/sample-reports/2026-04-27-ai-brief-last-7d-full.md) ｜ 📄 [Brief weekly report](./examples/sample-reports/2026-04-27-ai-brief-last-7d-brief.md)
+
+> **AI Weekly Brief | Week ending 2026-04-27**
+>
+> ### Top 5 Headlines
+>
+> **DeepSeek V4 Preview** — DeepSeek previews V4 with Pro (1.6T total / 49B active) and Flash (284B / 13B active) MoE architectures. First open-source model optimized for long-context Agent workloads with million-token context.
+>
+> **OpenAI GPT-5.5 + Codex on NVIDIA** — Codex upgraded to GPT-5.5, deployed on NVIDIA GB200 NVL72. Frontier model + hardware co-optimization driving enterprise coding Agent adoption.
+>
+> **Google TPU 8i / 8t Launch** — TPU 8i for multi-step Agent reasoning, TPU 8t for training. Purpose-built inference chips targeting Agent workloads.
+>
+> **Qwen3.6-27B Benchmarks** — Alibaba releases Qwen3.6-27B dense model, beats larger predecessors on SWE-bench Verified (77.2). Post-training efficiency over sheer scale.
+>
+> **UAE Agentic AI Strategy** — UAE aims for 50% of government domains run by autonomous AI agents within 2 years. First government-scale autonomous Agent deployment mandate.
+
+<details>
+<summary>📊 Full brief version</summary>
+
+```markdown
+# AI Weekly Brief | Week ending 2026-04-27
+
+## Top 5
+- DeepSeek V4 Preview (The Verge AI, S-tier)
+- OpenAI GPT-5.5 + Codex on NVIDIA (NVIDIA Blog, S-tier)
+- Google TPU 8i/8t Launch (Google DeepMind Blog, S-tier)
+- Qwen3.6-27B Benchmarks (The Decoder, A-tier)
+- UAE Agentic AI Strategy (The Decoder, A-tier)
+
+## Sections
+- Models: UniWorld vs GPT-Image-2
+- Agents: GPT-5.5 + Codex + NVIDIA
+- Research: 500 bankers find no AI client-ready; Agent economics; ICLR Test of Time
+- Open Source: Qwen3.6-27B; Medical video understanding; Gemma 4 VLA
+- Embodied AI: RedVLA safety testing; GazeVLA intent learning; Huawei ADS 5; Sony ping-pong robot Ace
+- Trends: Model competition accelerating; VLA & world models converging toward deployment
+```
+
+</details>
+
 ## License
 
 MIT
