@@ -6,6 +6,68 @@
 
 [English Documentation →](./README_EN.md)
 
+## 一键安装
+
+```bash
+curl -sL https://raw.githubusercontent.com/hhman3097/ai-daily-brief/main/install.sh | bash
+```
+
+或手动安装：
+
+```bash
+# 1. Clone 到 OpenClaw skills 目录
+git clone https://github.com/hhman3097/ai-daily-brief.git ~/.openclaw/skills/ai-daily-brief
+
+# 2. 安装 Python 依赖
+cd ~/.openclaw/skills/ai-daily-brief
+pip install pyyaml anthropic requests feedparser beautifulsoup4 python-dateutil
+
+# 3. 配置 DeepSeek API Key
+mkdir -p ~/.config/openclaw
+echo 'DEEPSEEK_API_KEY=sk-your-key-here' > ~/.config/openclaw/deepseek.env
+chmod 600 ~/.config/openclaw/deepseek.env
+
+# 4. 测试运行
+python3 scripts/run_daily_brief.py --lookback-hours 24 --full --llm-backend direct-deepseek --debug
+```
+
+安装完成后 OpenClaw 会自动识别 skill，对龙虾说"生成AI日报"或"推送周报"即可触发。
+
+### 设置定时推送（可选）
+
+```bash
+# 每天早 7 点自动生成日报推送到 Discord
+openclaw cron add \
+  --name "AI Daily Brief" \
+  --cron "0 7 * * *" \
+  --tz "Asia/Shanghai" \
+  --session isolated \
+  --agent main \
+  --announce \
+  --channel discord \
+  --message "使用 ai-daily-brief skill 生成近 24 小时 AI 日报。使用 direct-deepseek 后端；brief 发 Discord，full 附件。"
+
+# 每周日 8 点自动生成周报
+openclaw cron add \
+  --name "AI Weekly Brief" \
+  --cron "0 20 * * 0" \
+  --tz "Asia/Shanghai" \
+  --session isolated \
+  --agent main \
+  --announce \
+  --channel discord \
+  --message "使用 ai-daily-brief skill 生成近 7 天 AI 周报。使用 direct-deepseek 后端；brief 发 Discord，full 附件。"
+```
+
+### 前置条件
+
+- Python 3.9+
+- [OpenClaw](https://github.com/anomalyco/openclaw) 已安装并运行
+- DeepSeek API Key（用于 LLM 编辑阶段）
+- （可选）Discord Bot 配置，用于自动推送
+- （可选）FreshRSS / Miniflux，用于 RSS 聚合
+- （可选）GitHub Token，用于提升 API 频率限制
+
 ## 核心功能
 
 - **多源采集**：RSS / Web / arXiv / GitHub / HuggingFace / 社区平台

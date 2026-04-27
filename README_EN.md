@@ -2,7 +2,69 @@
 
 为 [OpenClaw](https://github.com/anomalyco/openclaw) 打造的**中文 AI 圈综合日报**生成 Skill。
 
-Positioned as an "AI industry top-trend radar" — covering major global AI developments, balancing official releases with early community signals.
+[中文文档 →](./README.md)
+
+## Quick Install
+
+```bash
+curl -sL https://raw.githubusercontent.com/hhman3097/ai-daily-brief/main/install.sh | bash
+```
+
+Or install manually:
+
+```bash
+# 1. Clone into OpenClaw skills directory
+git clone https://github.com/hhman3097/ai-daily-brief.git ~/.openclaw/skills/ai-daily-brief
+
+# 2. Install Python dependencies
+cd ~/.openclaw/skills/ai-daily-brief
+pip install pyyaml anthropic requests feedparser beautifulsoup4 python-dateutil
+
+# 3. Configure DeepSeek API Key
+mkdir -p ~/.config/openclaw
+echo 'DEEPSEEK_API_KEY=sk-your-key-here' > ~/.config/openclaw/deepseek.env
+chmod 600 ~/.config/openclaw/deepseek.env
+
+# 4. Test run
+python3 scripts/run_daily_brief.py --lookback-hours 24 --full --llm-backend direct-deepseek --debug
+```
+
+Once installed, OpenClaw automatically recognizes the skill. Say "生成AI日报" or "push weekly brief" to trigger it.
+
+### Set Up Scheduled Delivery (Optional)
+
+```bash
+# Daily brief at 7:00 AM → Discord
+openclaw cron add \
+  --name "AI Daily Brief" \
+  --cron "0 7 * * *" \
+  --tz "Asia/Shanghai" \
+  --session isolated \
+  --agent main \
+  --announce \
+  --channel discord \
+  --message "使用 ai-daily-brief skill 生成近 24 小时 AI 日报。使用 direct-deepseek 后端；brief 发 Discord，full 附件。"
+
+# Weekly brief on Sunday 8:00 PM → Discord
+openclaw cron add \
+  --name "AI Weekly Brief" \
+  --cron "0 20 * * 0" \
+  --tz "Asia/Shanghai" \
+  --session isolated \
+  --agent main \
+  --announce \
+  --channel discord \
+  --message "使用 ai-daily-brief skill 生成近 7 天 AI 周报。使用 direct-deepseek 后端；brief 发 Discord，full 附件。"
+```
+
+### Prerequisites
+
+- Python 3.9+
+- [OpenClaw](https://github.com/anomalyco/openclaw) installed and running
+- DeepSeek API Key (for LLM editor stage)
+- (Optional) Discord Bot config for auto-push
+- (Optional) FreshRSS / Miniflux for RSS aggregation
+- (Optional) GitHub Token for higher API rate limits
 
 ## Features
 
